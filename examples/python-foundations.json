@@ -1,0 +1,9 @@
+{
+  "domain": "Python foundations",
+  "concepts": [
+    {"id": "values", "title": "Values, types, and expressions", "objective": "Predict and explain evaluation and type errors in expressions.", "prerequisites": []},
+    {"id": "control", "title": "Control flow", "objective": "Trace branches and loops and identify boundary cases.", "prerequisites": ["values"]},
+    {"id": "functions", "title": "Functions and contracts", "objective": "Design and test a reusable function with an explicit contract.", "prerequisites": ["values", "control"]},
+    {"id": "testing", "title": "Behavioral testing", "objective": "Derive normal, boundary, and failure cases from a contract.", "prerequisites": ["functions"]}
+  ]
+}
