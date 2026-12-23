@@ -1,6 +1,7 @@
 """Pure curriculum validation and evidence-based progression rules."""
 from dataclasses import dataclass, asdict
 from datetime import date, timedelta
+import heapq
 from typing import Any
 import re
 
@@ -45,15 +46,28 @@ class Curriculum:
         self.order = self._topological_order()
 
     def _topological_order(self) -> tuple[str, ...]:
-        pending = set(self.concepts)
+        # Kahn's traversal with an input-position priority queue. Selecting
+        # the earliest currently ready item preserves the original ordering,
+        # even when it was unlocked after another item became ready.
+        keys = tuple(self.concepts)
+        priority = {k: i for i, k in enumerate(keys)}
+        remaining = {k: len(self.concepts[k].prerequisites) for k in keys}
+        dependents: dict[str, list[str]] = {k: [] for k in keys}
+        for key, concept in self.concepts.items():
+            for parent in concept.prerequisites:
+                dependents[parent].append(key)
+        ready = [priority[k] for k in keys if remaining[k] == 0]
+        heapq.heapify(ready)
         ordered: list[str] = []
-        while pending:
-            ready = [k for k in self.concepts if k in pending and all(p in ordered for p in self.concepts[k].prerequisites)]
-            if not ready:
-                raise ProtocolError("Curriculum contains a prerequisite cycle.")
-            # Select one at a time so earlier curriculum items retain priority.
-            ordered.append(ready[0])
-            pending.remove(ready[0])
+        while ready:
+            key = keys[heapq.heappop(ready)]
+            ordered.append(key)
+            for child in dependents[key]:
+                remaining[child] -= 1
+                if remaining[child] == 0:
+                    heapq.heappush(ready, priority[child])
+        if len(ordered) != len(keys):
+            raise ProtocolError("Curriculum contains a prerequisite cycle.")
         return tuple(ordered)
 
     def to_dict(self) -> dict[str, Any]:

@@ -1,0 +1,155 @@
+{
+  "python": "3.12.16",
+  "os": "Linux",
+  "machine": "x86_64",
+  "engine_sha256": {
+    "baseline": "1881094b1e0cdfad01e64e90ff6fa0dbe1feaf9679ddc80b80966a8bb176bfe2",
+    "candidate": "ecfaf5725f2279d6e7bf52e017aefb6ff984c5729692c4c1b4cb811c453044ab"
+  },
+  "rows": [
+    {
+      "nodes": 200,
+      "max_prerequisites": 1,
+      "samples_ns": {
+        "baseline": [
+          17125270,
+          18662012,
+          18214043,
+          17239278,
+          19045708
+        ],
+        "candidate": [
+          555498,
+          482791,
+          593855,
+          479747,
+          578221
+        ]
+      },
+      "median_ns": {
+        "baseline": 18214043,
+        "candidate": 555498
+      }
+    },
+    {
+      "nodes": 400,
+      "max_prerequisites": 1,
+      "samples_ns": {
+        "baseline": [
+          143826002,
+          135363799,
+          116895962,
+          118242024,
+          119794390
+        ],
+        "candidate": [
+          3039855,
+          1300915,
+          1137915,
+          997528,
+          1281116
+        ]
+      },
+      "median_ns": {
+        "baseline": 119794390,
+        "candidate": 1281116
+      }
+    },
+    {
+      "nodes": 800,
+      "max_prerequisites": 1,
+      "samples_ns": {
+        "baseline": [
+          908657714,
+          902495873,
+          906148400,
+          892057418,
+          881521829
+        ],
+        "candidate": [
+          3023200,
+          2412791,
+          2960588,
+          2144186,
+          2898477
+        ]
+      },
+      "median_ns": {
+        "baseline": 902495873,
+        "candidate": 2898477
+      }
+    },
+    {
+      "nodes": 200,
+      "max_prerequisites": 4,
+      "samples_ns": {
+        "baseline": [
+          19745536,
+          20969890,
+          20899124,
+          19516530,
+          19847987
+        ],
+        "candidate": [
+          679160,
+          754480,
+          639441,
+          636387,
+          753189
+        ]
+      },
+      "median_ns": {
+        "baseline": 19847987,
+        "candidate": 679160
+      }
+    },
+    {
+      "nodes": 400,
+      "max_prerequisites": 4,
+      "samples_ns": {
+        "baseline": [
+          114425120,
+          115485301,
+          117706300,
+          133817612,
+          117806447
+        ],
+        "candidate": [
+          1313264,
+          1199716,
+          1290850,
+          1303509,
+          1499808
+        ]
+      },
+      "median_ns": {
+        "baseline": 117706300,
+        "candidate": 1303509
+      }
+    },
+    {
+      "nodes": 800,
+      "max_prerequisites": 4,
+      "samples_ns": {
+        "baseline": [
+          876752435,
+          936766388,
+          953220935,
+          877867982,
+          917954856
+        ],
+        "candidate": [
+          3984616,
+          2717911,
+          3701078,
+          2994067,
+          2988429
+        ]
+      },
+      "median_ns": {
+        "baseline": 917954856,
+        "candidate": 2994067
+      }
+    }
+  ]
+}
