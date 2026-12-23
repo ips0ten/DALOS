@@ -1,5 +1,7 @@
 # DALOS
 
+Official [TEN company website](https://ten-studio.workspace-390700.chatgpt.site).
+
 **Deep Adaptive Learning and Omnidisciplinary Study** · A model-agnostic tutoring protocol by Ten.
 
 [العربية](README.ar.md) · [Research rationale](docs/research.md) · [Architecture](docs/architecture.md) · [Evaluation](docs/evaluation.md)
