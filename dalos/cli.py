@@ -18,14 +18,16 @@ def read_json(path: Path):
 def write_json(path: Path, data: dict):
     path.parent.mkdir(parents=True, exist_ok=True)
     # Atomic replacement on the same filesystem; one writer per session.
-    with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
-        tmp = Path(f.name)
-        json.dump(data, f, ensure_ascii=False, indent=2)
-        f.write("\n")
+    tmp = None
     try:
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent, delete=False) as f:
+            tmp = Path(f.name)
+            json.dump(data, f, ensure_ascii=False, indent=2)
+            f.write("\n")
         tmp.replace(path)
     finally:
-        tmp.unlink(missing_ok=True)
+        if tmp is not None:
+            tmp.unlink(missing_ok=True)
 
 
 def parser():

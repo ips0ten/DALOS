@@ -4,6 +4,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
+
+from dalos.cli import write_json
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -45,6 +48,33 @@ class CliTests(unittest.TestCase):
     def test_corrupt_state(self):
         self.state.write_text("not JSON", encoding="utf-8")
         self.run_cli("status", expected=2)
+
+
+    def test_failed_encoding_preserves_existing_state_without_temp_file(self):
+        self.init()
+        state = json.loads(self.state.read_text(encoding="utf-8"))
+        # An escaped lone surrogate is accepted by json.loads, but cannot
+        # be encoded when the CLI writes a UTF-8 state file.
+        state["goal"] = "synthetic\ud800"
+        self.state.write_text(json.dumps(state), encoding="utf-8")
+        old = self.state.read_bytes()
+        self.run_cli("pace", "fast", expected=2)
+        self.assertEqual(self.state.read_bytes(), old)
+        self.assertEqual(list(self.state.parent.iterdir()), [self.state])
+
+    def test_failed_serialization_does_not_leave_new_state_or_temp_file(self):
+        with self.assertRaises(TypeError):
+            write_json(self.state, {"goal": "synthetic", "invalid": object()})
+        self.assertEqual(list(self.state.parent.iterdir()), [])
+
+    def test_failed_replace_preserves_existing_state_without_temp_file(self):
+        self.init()
+        old = self.state.read_bytes()
+        with patch.object(Path, "replace", side_effect=PermissionError("synthetic")):
+            with self.assertRaises(PermissionError):
+                write_json(self.state, {"goal": "synthetic"})
+        self.assertEqual(self.state.read_bytes(), old)
+        self.assertEqual(list(self.state.parent.iterdir()), [self.state])
 
 
 if __name__ == "__main__":
