@@ -1,4 +1,5 @@
 from datetime import date
+import random
 import unittest
 
 from dalos.engine import (Curriculum, ProtocolError, assess, due_reviews,
@@ -20,6 +21,35 @@ def curriculum(*nodes):
 class CurriculumTests(unittest.TestCase):
     def test_topological_order(self):
         self.assertEqual(curriculum(node("b", ["a"]), node("a")).order, ("a", "b"))
+
+    def test_newly_ready_earlier_item_takes_priority(self):
+        self.assertEqual(curriculum(node("b", ["a"]), node("a"), node("c")).order,
+                         ("a", "b", "c"))
+
+    def test_cycle_with_independent_ready_component(self):
+        with self.assertRaisesRegex(ProtocolError, "prerequisite cycle"):
+            curriculum(node("root"), node("a", ["b"]), node("b", ["a"]))
+
+    def test_matches_scan_reference_on_permuted_dags(self):
+        rng = random.Random(1729)
+        for n in range(1, 13):
+            for _ in range(25):
+                keys = [f"node{i}" for i in range(n)]
+                parents = {key: [parent for parent in keys[:i] if rng.random() < 0.4]
+                           for i, key in enumerate(keys)}
+                rng.shuffle(keys)
+                expected = []
+                while len(expected) < n:
+                    expected.append(next(key for key in keys if key not in expected
+                                         and all(p in expected for p in parents[key])))
+                self.assertEqual(curriculum(*(node(k, parents[k]) for k in keys)).order,
+                                 tuple(expected))
+
+    def test_large_reverse_order_chain(self):
+        keys = [f"node{i}" for i in range(1200)]
+        nodes = [node(k, keys[i-1:i]) if i else node(k)
+                 for i, k in enumerate(keys)]
+        self.assertEqual(curriculum(*reversed(nodes)).order, tuple(keys))
 
     def test_unknown_prerequisite(self):
         with self.assertRaises(ProtocolError):

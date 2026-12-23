@@ -22,7 +22,7 @@ flowchart LR
 
 ## Invariants
 
-A curriculum has unique stable IDs, known prerequisite references and no dependency cycles. A concept can only be assessed or studied through the CLI if all transitive prerequisites pass. Assessment is human-confirmed, records an evidence note, and passes when all rubric dimensions are nonzero and total is at least five. A failed review clears the reviewed concept and dependent mastery flags; historical attempts remain. Successful reviews increment the interval stage up to 30 days. State is versioned and stored on the user's machine. The file is not tamper-proof and is not suitable as an official credential.
+A curriculum has unique stable IDs, known prerequisite references and no dependency cycles. The topological order uses a priority queue keyed by input position: newly eligible earlier items take precedence over later items. It retains the previous deterministic order while avoiding repeated full scans. See [the reproducible performance benchmark](../benchmarks/README.md). A concept can only be assessed or studied through the CLI if all transitive prerequisites pass. Assessment is human-confirmed, records an evidence note, and passes when all rubric dimensions are nonzero and total is at least five. A failed review clears the reviewed concept and dependent mastery flags; historical attempts remain. Successful reviews increment the interval stage up to 30 days. State is versioned and stored on the user's machine. The file is not tamper-proof and is not suitable as an official credential.
 
 ## Trust boundary
 
