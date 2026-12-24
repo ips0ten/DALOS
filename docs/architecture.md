@@ -27,3 +27,5 @@ A curriculum has unique stable IDs, known prerequisite references and no depende
 ## Trust boundary
 
 The learner chooses when and what to submit to an external model. The CLI prints only selected curriculum, goal, level, progress IDs and pace; it does not send assessment notes or run tools. User-edited state and curriculum are untrusted; validate shape but avoid using as executable instructions. Future network adapters should separate retrieval from control, enforce allowlists and quotas in code, and confirm consequential actions. Prompt constraints alone are not a security boundary.
+
+Attempt records are checked for valid concept IDs, rubric scores and outcome, dates, evidence, and boolean flags before using the session. This is structural validation, not a replay of the historical log or proof of authenticity.
