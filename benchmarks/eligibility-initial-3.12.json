@@ -1,0 +1,1174 @@
+{
+  "python": "3.12.16 (main, Dec  8 2026, 22:30:23) [Clang 23.1.3 ]",
+  "seed": 30424,
+  "cases": [
+    {
+      "family": "main",
+      "shape": "chain_complete",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 57361300,
+          "candidate_ns": 47213579
+        },
+        {
+          "trial": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 46211644,
+          "baseline_ns": 56875835
+        },
+        {
+          "trial": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 56716721,
+          "candidate_ns": 49875658
+        },
+        {
+          "trial": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 51197565,
+          "baseline_ns": 60922364
+        },
+        {
+          "trial": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 57496770,
+          "candidate_ns": 47958545
+        },
+        {
+          "trial": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 47980958,
+          "baseline_ns": 57925121
+        },
+        {
+          "trial": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 55299975,
+          "candidate_ns": 41066568
+        }
+      ],
+      "median_old_ns": 57361300,
+      "median_new_ns": 47958545,
+      "speedup": 1.1960600556167833
+    },
+    {
+      "family": "main",
+      "shape": "chain_complete",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 183909874,
+          "candidate_ns": 142157617
+        },
+        {
+          "trial": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 143136097,
+          "baseline_ns": 183664913
+        },
+        {
+          "trial": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 183493532,
+          "candidate_ns": 142453913
+        },
+        {
+          "trial": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 148197820,
+          "baseline_ns": 200083379
+        },
+        {
+          "trial": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 229723933,
+          "candidate_ns": 137936211
+        },
+        {
+          "trial": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 115034231,
+          "baseline_ns": 170495737
+        },
+        {
+          "trial": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 188744498,
+          "candidate_ns": 164081369
+        }
+      ],
+      "median_old_ns": 183909874,
+      "median_new_ns": 142453913,
+      "speedup": 1.291013143317446
+    },
+    {
+      "family": "main",
+      "shape": "diamond_complete",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 48407476,
+          "baseline_ns": 63771666
+        },
+        {
+          "trial": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 58578640,
+          "candidate_ns": 47757439
+        },
+        {
+          "trial": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 53493926,
+          "baseline_ns": 40331433
+        },
+        {
+          "trial": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 54116262,
+          "candidate_ns": 50734523
+        },
+        {
+          "trial": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 60228563,
+          "baseline_ns": 46029794
+        },
+        {
+          "trial": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 57089762,
+          "candidate_ns": 46676046
+        },
+        {
+          "trial": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 45587492,
+          "baseline_ns": 51879208
+        }
+      ],
+      "median_old_ns": 54116262,
+      "median_new_ns": 48407476,
+      "speedup": 1.1179319078730732
+    },
+    {
+      "family": "main",
+      "shape": "diamond_complete",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 128314293,
+          "baseline_ns": 152047009
+        },
+        {
+          "trial": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 140876856,
+          "candidate_ns": 125240443
+        },
+        {
+          "trial": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 103371400,
+          "baseline_ns": 156976942
+        },
+        {
+          "trial": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 150502119,
+          "candidate_ns": 112908418
+        },
+        {
+          "trial": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 131459344,
+          "baseline_ns": 175696266
+        },
+        {
+          "trial": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 192241008,
+          "candidate_ns": 147412849
+        },
+        {
+          "trial": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 146762953,
+          "baseline_ns": 191635116
+        }
+      ],
+      "median_old_ns": 156976942,
+      "median_new_ns": 128314293,
+      "speedup": 1.2233784587037393
+    },
+    {
+      "family": "main",
+      "shape": "sparse_complete",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 13306664,
+          "candidate_ns": 13308436
+        },
+        {
+          "trial": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 13247957,
+          "baseline_ns": 13318331
+        },
+        {
+          "trial": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 13434271,
+          "candidate_ns": 13260356
+        },
+        {
+          "trial": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 13143193,
+          "baseline_ns": 13358450
+        },
+        {
+          "trial": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 13277100,
+          "candidate_ns": 13238684
+        },
+        {
+          "trial": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 13164815,
+          "baseline_ns": 13388934
+        },
+        {
+          "trial": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 13253867,
+          "candidate_ns": 13104456
+        }
+      ],
+      "median_old_ns": 13318331,
+      "median_new_ns": 13238684,
+      "speedup": 1.0060162324291448
+    },
+    {
+      "family": "main",
+      "shape": "sparse_complete",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 41452227,
+          "baseline_ns": 40992160
+        },
+        {
+          "trial": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 40912101,
+          "candidate_ns": 40050393
+        },
+        {
+          "trial": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 40195366,
+          "baseline_ns": 41461671
+        },
+        {
+          "trial": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 40917520,
+          "candidate_ns": 64487525
+        },
+        {
+          "trial": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 40697876,
+          "baseline_ns": 41590000
+        },
+        {
+          "trial": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 40760728,
+          "candidate_ns": 40172393
+        },
+        {
+          "trial": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 40060748,
+          "baseline_ns": 41127329
+        }
+      ],
+      "median_old_ns": 40992160,
+      "median_new_ns": 40195366,
+      "speedup": 1.0198230313414736
+    },
+    {
+      "family": "main",
+      "shape": "chain_empty",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 48073606,
+          "baseline_ns": 48978759
+        },
+        {
+          "trial": 1,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 48392286,
+          "candidate_ns": 48267332
+        },
+        {
+          "trial": 2,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 48172772,
+          "baseline_ns": 48422771
+        },
+        {
+          "trial": 3,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 48201735,
+          "candidate_ns": 48099435
+        },
+        {
+          "trial": 4,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 48001551,
+          "baseline_ns": 48490921
+        },
+        {
+          "trial": 5,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 50218315,
+          "candidate_ns": 48460967
+        },
+        {
+          "trial": 6,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 48980783,
+          "baseline_ns": 47967691
+        }
+      ],
+      "median_old_ns": 48422771,
+      "median_new_ns": 48172772,
+      "speedup": 1.0051896328490293
+    },
+    {
+      "family": "main",
+      "shape": "chain_empty",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 155206155,
+          "candidate_ns": 145649283
+        },
+        {
+          "trial": 1,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 145537759,
+          "baseline_ns": 145235193
+        },
+        {
+          "trial": 2,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 144940289,
+          "candidate_ns": 144570004
+        },
+        {
+          "trial": 3,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 145066105,
+          "baseline_ns": 145480374
+        },
+        {
+          "trial": 4,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 145928884,
+          "candidate_ns": 146830413
+        },
+        {
+          "trial": 5,
+          "order": [
+            "candidate",
+            "baseline"
+          ],
+          "candidate_ns": 144228802,
+          "baseline_ns": 145388580
+        },
+        {
+          "trial": 6,
+          "order": [
+            "baseline",
+            "candidate"
+          ],
+          "baseline_ns": 151621077,
+          "candidate_ns": 173390581
+        }
+      ],
+      "median_old_ns": 145480374,
+      "median_new_ns": 145537759,
+      "speedup": 0.9996057036992029
+    },
+    {
+      "family": "combined",
+      "shape": "chain_complete",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1392010,
+          "combined-base_ns": 12059698
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 11901344,
+          "combined-candidate_ns": 1516012
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1339883,
+          "combined-base_ns": 11913572
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 11906823,
+          "combined-candidate_ns": 1489563
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1423957,
+          "combined-base_ns": 11791903
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 12005347,
+          "combined-candidate_ns": 1449564
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1379771,
+          "combined-base_ns": 11931999
+        }
+      ],
+      "median_old_ns": 11913572,
+      "median_new_ns": 1423957,
+      "speedup": 8.366525112766748
+    },
+    {
+      "family": "combined",
+      "shape": "chain_complete",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 46840322,
+          "combined-candidate_ns": 4387650
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 4356776,
+          "combined-base_ns": 47010362
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 36614605,
+          "combined-candidate_ns": 3898300
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 4433358,
+          "combined-base_ns": 46957845
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 47968553,
+          "combined-candidate_ns": 4492335
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 4394621,
+          "combined-base_ns": 47213561
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 46864837,
+          "combined-candidate_ns": 4430334
+        }
+      ],
+      "median_old_ns": 46957845,
+      "median_new_ns": 4394621,
+      "speedup": 10.6853002795918
+    },
+    {
+      "family": "combined",
+      "shape": "diamond_complete",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 12517462,
+          "combined-candidate_ns": 1504025
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1479469,
+          "combined-base_ns": 12927285
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 12766168,
+          "combined-candidate_ns": 1570894
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1406741,
+          "combined-base_ns": 12478354
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 12535819,
+          "combined-candidate_ns": 1559116
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1423185,
+          "combined-base_ns": 12457594
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 12512785,
+          "combined-candidate_ns": 1580487
+        }
+      ],
+      "median_old_ns": 12517462,
+      "median_new_ns": 1504025,
+      "speedup": 8.322642243313775
+    },
+    {
+      "family": "combined",
+      "shape": "diamond_complete",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 49047982,
+          "combined-candidate_ns": 4637389
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 4435351,
+          "combined-base_ns": 49372390
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 49019720,
+          "combined-candidate_ns": 4676026
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 4511523,
+          "combined-base_ns": 51070260
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 49138906,
+          "combined-candidate_ns": 4619732
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 4474098,
+          "combined-base_ns": 49064276
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 49110785,
+          "combined-candidate_ns": 4674903
+        }
+      ],
+      "median_old_ns": 49110785,
+      "median_new_ns": 4619732,
+      "speedup": 10.63065671341974
+    },
+    {
+      "family": "combined",
+      "shape": "sparse_complete",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1223782,
+          "combined-base_ns": 1250141
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 1321496,
+          "combined-candidate_ns": 1258984
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1200167,
+          "combined-base_ns": 1576492
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 1479559,
+          "combined-candidate_ns": 1591294
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1216802,
+          "combined-base_ns": 1243040
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 1313744,
+          "combined-candidate_ns": 1266355
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1225875,
+          "combined-base_ns": 1258794
+        }
+      ],
+      "median_old_ns": 1313744,
+      "median_new_ns": 1225875,
+      "speedup": 1.0716785969205669
+    },
+    {
+      "family": "combined",
+      "shape": "sparse_complete",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3897479,
+          "combined-base_ns": 4277218
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 4201286,
+          "combined-candidate_ns": 3940873
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3904119,
+          "combined-base_ns": 4165263
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 4155980,
+          "combined-candidate_ns": 4131274
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3889257,
+          "combined-base_ns": 4279882
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 4234725,
+          "combined-candidate_ns": 3933422
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3926672,
+          "combined-base_ns": 4166285
+        }
+      ],
+      "median_old_ns": 4201286,
+      "median_new_ns": 3926672,
+      "speedup": 1.0699355586613803
+    },
+    {
+      "family": "combined",
+      "shape": "chain_empty",
+      "operation": "validate",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1103736,
+          "combined-base_ns": 1091618
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 1084427,
+          "combined-candidate_ns": 1076035
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1106299,
+          "combined-base_ns": 1085609
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 1073121,
+          "combined-candidate_ns": 1090666
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1098848,
+          "combined-base_ns": 1061433
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 1087381,
+          "combined-candidate_ns": 1110195
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 1086550,
+          "combined-base_ns": 1072349
+        }
+      ],
+      "median_old_ns": 1084427,
+      "median_new_ns": 1098848,
+      "speedup": 0.9868762558606832
+    },
+    {
+      "family": "combined",
+      "shape": "chain_empty",
+      "operation": "status",
+      "records": [
+        {
+          "trial": 0,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 3392896,
+          "combined-candidate_ns": 3367779
+        },
+        {
+          "trial": 1,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3302613,
+          "combined-base_ns": 3540793
+        },
+        {
+          "trial": 2,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 3319408,
+          "combined-candidate_ns": 3356562
+        },
+        {
+          "trial": 3,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3362060,
+          "combined-base_ns": 3330984
+        },
+        {
+          "trial": 4,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 3400737,
+          "combined-candidate_ns": 3368670
+        },
+        {
+          "trial": 5,
+          "order": [
+            "combined-candidate",
+            "combined-base"
+          ],
+          "combined-candidate_ns": 3358455,
+          "combined-base_ns": 3657575
+        },
+        {
+          "trial": 6,
+          "order": [
+            "combined-base",
+            "combined-candidate"
+          ],
+          "combined-base_ns": 3367589,
+          "combined-candidate_ns": 3440025
+        }
+      ],
+      "median_old_ns": 3392896,
+      "median_new_ns": 3362060,
+      "speedup": 1.0091717577913542
+    }
+  ]
+}
