@@ -72,6 +72,31 @@ def new_session(curriculum: Curriculum, goal: str, level: str, language: str = "
             "language": language, "pace": "normal", "progress": {}, "attempts": []}
 
 
+def _rubric_passed(scores: dict[str, int]) -> bool:
+    if (not isinstance(scores, dict) or set(scores) != set(CRITERIA)
+            or any(type(v) is not int or not 0 <= v <= 2 for v in scores.values())):
+        raise ProtocolError("Each rubric score must be an integer from 0 to 2.")
+    return sum(scores.values()) >= 5 and all(v >= 1 for v in scores.values())
+
+
+def _validate_attempt(entry: Any, curriculum: Curriculum) -> None:
+    if not isinstance(entry, dict):
+        raise ProtocolError("Invalid attempt record.")
+    concept = entry.get("concept")
+    if not isinstance(concept, str) or concept not in curriculum.concepts:
+        raise ProtocolError("Invalid attempt concept.")
+    if not isinstance(entry.get("evidence"), str) or not entry["evidence"].strip():
+        raise ProtocolError("Invalid attempt evidence.")
+    try:
+        date.fromisoformat(entry["date"])
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ProtocolError("Invalid attempt date.") from exc
+    if type(entry.get("review")) is not bool or type(entry.get("passed")) is not bool:
+        raise ProtocolError("Invalid attempt flags.")
+    if entry["passed"] != _rubric_passed(entry.get("scores")):
+        raise ProtocolError("Attempt outcome disagrees with rubric.")
+
+
 def validate_session(state: dict) -> Curriculum:
     if not isinstance(state, dict) or state.get("version") != 1:
         raise ProtocolError("Unsupported session format.")
@@ -82,6 +107,8 @@ def validate_session(state: dict) -> Curriculum:
     attempts = state.get("attempts")
     if not isinstance(progress, dict) or not isinstance(attempts, list):
         raise ProtocolError("Invalid progress or attempt log.")
+    for entry in attempts:
+        _validate_attempt(entry, curriculum)
     for k, entry in progress.items():
         if k not in curriculum.concepts or not isinstance(entry, dict) or type(entry.get("passed")) is not bool:
             raise ProtocolError("Invalid concept progress.")
@@ -136,11 +163,11 @@ def assess(state: dict, concept_id: str, scores: dict[str, int], evidence: str, 
         raise ProtocolError("Prerequisites are not mastered.")
     if review != mastered(state, concept_id):
         raise ProtocolError("Use review for an already passed concept; assess otherwise.")
-    if set(scores) != set(CRITERIA) or any(type(v) is not int or not 0 <= v <= 2 for v in scores.values()):
-        raise ProtocolError("Each rubric score must be an integer from 0 to 2.")
+    if type(review) is not bool or type(today) is not date:
+        raise ProtocolError("Assessment requires a boolean review flag and a date.")
+    passed = _rubric_passed(scores)
     if not isinstance(evidence, str) or not evidence.strip():
         raise ProtocolError("Assessment requires a nonempty evidence note.")
-    passed = sum(scores.values()) >= 5 and all(v >= 1 for v in scores.values())
     previous = state["progress"].get(concept_id, {})
     stage = min(previous.get("review_stage", 0) + 1, len(REVIEW_INTERVALS) - 1) if review and passed else 0
     state["progress"][concept_id] = {"passed": passed, "review_stage": stage,
