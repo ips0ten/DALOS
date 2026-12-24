@@ -96,13 +96,19 @@ def validate_session(state: dict) -> Curriculum:
         elif entry.get("due") is not None:
             raise ProtocolError("Unpassed concept cannot have a review date.")
     for k in curriculum.order:
-        if mastered(state, k) and not available(state, curriculum, k):
+        if mastered(state, k) and not _direct_prerequisites_mastered(state, curriculum, k):
             raise ProtocolError("Inconsistent mastery: prerequisite is unpassed.")
     return curriculum
 
 
 def mastered(state: dict, concept_id: str) -> bool:
     return state["progress"].get(concept_id, {}).get("passed") is True
+
+
+def _direct_prerequisites_mastered(state: dict, curriculum: Curriculum, concept_id: str) -> bool:
+    # Only sufficient for a validated mastery set or a topological pass
+    # in which every earlier prerequisite has already been checked/cleared.
+    return all(mastered(state, p) for p in curriculum.concepts[concept_id].prerequisites)
 
 
 def available(state: dict, curriculum: Curriculum, concept_id: str) -> bool:
@@ -119,12 +125,12 @@ def available(state: dict, curriculum: Curriculum, concept_id: str) -> bool:
 
 def next_concept(state: dict) -> str | None:
     curriculum = validate_session(state)
-    return next((k for k in curriculum.order if not mastered(state, k) and available(state, curriculum, k)), None)
+    return next((k for k in curriculum.order if not mastered(state, k) and _direct_prerequisites_mastered(state, curriculum, k)), None)
 
 
 def due_reviews(state: dict, today: date) -> list[str]:
     curriculum = validate_session(state)
-    return [k for k in curriculum.order if mastered(state, k) and available(state, curriculum, k) and date.fromisoformat(state["progress"][k]["due"]) <= today]
+    return [k for k in curriculum.order if mastered(state, k) and date.fromisoformat(state["progress"][k]["due"]) <= today]
 
 
 def assess(state: dict, concept_id: str, scores: dict[str, int], evidence: str, today: date, *, review: bool = False) -> bool:
@@ -132,7 +138,7 @@ def assess(state: dict, concept_id: str, scores: dict[str, int], evidence: str, 
     curriculum = validate_session(state)
     if concept_id not in curriculum.concepts:
         raise ProtocolError(f"Unknown concept: {concept_id}")
-    if not available(state, curriculum, concept_id):
+    if not _direct_prerequisites_mastered(state, curriculum, concept_id):
         raise ProtocolError("Prerequisites are not mastered.")
     if review != mastered(state, concept_id):
         raise ProtocolError("Use review for an already passed concept; assess otherwise.")
@@ -148,7 +154,7 @@ def assess(state: dict, concept_id: str, scores: dict[str, int], evidence: str, 
     # A failed review makes dependent mastery stale; preserve attempts for audit.
     if not passed:
         for k in curriculum.order:
-            if mastered(state, k) and not available(state, curriculum, k):
+            if mastered(state, k) and not _direct_prerequisites_mastered(state, curriculum, k):
                 state["progress"][k] = {"passed": False, "review_stage": 0, "due": None}
     state["attempts"].append({"concept": concept_id, "scores": dict(scores), "evidence": evidence,
                               "date": today.isoformat(), "review": review, "passed": passed})
