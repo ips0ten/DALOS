@@ -46,7 +46,7 @@ An explicit review can be requested before its due date. With no concept selecte
 
 ## Custom curricula
 
-See [example JSON](examples/python-foundations.json). Each concept has an ID, title, measurable objective and prerequisite IDs. The engine rejects duplicate IDs, unknown prerequisites, cycles, and premature assessment. An instructor or learner must review any AI-generated curriculum before using it. Evidence scores are a practical convention, not an objectively calibrated measure of mastery. A failed review clears dependent pass flags conservatively while retaining the audit log.
+See [example JSON](examples/python-foundations.json). Each concept has an ID, title, measurable objective and prerequisite IDs. The CLI rejects duplicate JSON object members (including nested members) in both curriculum and session files before interpreting or modifying them. The engine rejects duplicate IDs, unknown prerequisites, cycles, and premature assessment. An instructor or learner must review any AI-generated curriculum before using it. Evidence scores are a practical convention, not an objectively calibrated measure of mastery. A failed review clears dependent pass flags conservatively while retaining the audit log.
 
 ## Test locally
 
