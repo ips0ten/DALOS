@@ -11,8 +11,19 @@ from .engine import (CRITERIA, PACES, Curriculum, ProtocolError, assess, availab
                      due_reviews, mastered, new_session, next_concept, validate_session)
 
 
+def _unique_json_object(pairs):
+    """Reject ambiguous objects before any duplicate member is overwritten."""
+    obj = {}
+    for key, value in pairs:
+        if key in obj:
+            raise ProtocolError(f"Duplicate JSON object member: {key!r}")
+        obj[key] = value
+    return obj
+
+
 def read_json(path: Path):
-    return json.loads(path.read_text(encoding="utf-8"))
+    return json.loads(path.read_text(encoding="utf-8"),
+                      object_pairs_hook=_unique_json_object)
 
 
 def write_json(path: Path, data: dict):
