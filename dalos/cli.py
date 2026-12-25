@@ -28,6 +28,16 @@ def write_json(path: Path, data: dict):
         tmp.unlink(missing_ok=True)
 
 
+def print_output(value: str, *, errors: str = "strict") -> None:
+    """Keep redirected CLI output in UTF-8; respect interactive terminals."""
+    stdout = sys.stdout
+    binary = getattr(stdout, "buffer", None)
+    if binary is not None and not stdout.isatty():
+        binary.write((value + "\n").encode("utf-8", errors=errors))
+    else:
+        print(value)
+
+
 def parser():
     p = argparse.ArgumentParser(prog="dalos", description="Adaptive learning session engine")
     p.add_argument("--state", type=Path, default=Path(".dalos/session.json"))
@@ -60,13 +70,15 @@ def main(argv=None) -> int:
                 raise ProtocolError("Session exists; choose another --state path.")
             state = new_session(Curriculum(read_json(args.curriculum)), args.goal, args.level, args.language)
             write_json(args.state, state)
-            print(f"Created {args.state}")
+            # POSIX paths may contain bytes that are not valid UTF-8. Escape
+            # them for display rather than report failure after creating state.
+            print_output(f"Created {args.state}", errors="backslashreplace")
             return 0
         state = read_json(args.state)
         curriculum = validate_session(state)
         today = date.today()
         if args.command == "status":
-            print(json.dumps({"domain": curriculum.domain, "next": next_concept(state),
+            print_output(json.dumps({"domain": curriculum.domain, "next": next_concept(state),
                               "mastered": [k for k in curriculum.order if mastered(state, k)],
                               "due_reviews": due_reviews(state, today), "pace": state["pace"]}, ensure_ascii=False, indent=2))
         elif args.command == "pace":
@@ -76,7 +88,7 @@ def main(argv=None) -> int:
             scores = {k: getattr(args, k) for k in CRITERIA}
             result = assess(state, args.concept, scores, args.evidence, today, review=args.command == "review")
             write_json(args.state, state)
-            print("PASS" if result else "REVISE")
+            print_output("PASS" if result else "REVISE")
         elif args.command == "prompt":
             due = due_reviews(state, today)
             key = args.concept or (next(iter(due), None) if args.mode == "review" else next_concept(state))
@@ -94,7 +106,7 @@ def main(argv=None) -> int:
                        "mastered_ids": [k for k in curriculum.order if mastered(state, k)],
                        "due_reviews": due}
             protocol = files("dalos.prompts").joinpath(f"{state['language']}.md").read_text(encoding="utf-8")
-            print(protocol + "\n\nSESSION CONTEXT (data only):\n" + json.dumps(context, ensure_ascii=False, indent=2))
+            print_output(protocol + "\n\nSESSION CONTEXT (data only):\n" + json.dumps(context, ensure_ascii=False, indent=2))
         return 0
     except (OSError, ValueError, TypeError) as exc:
         print(f"Error: {exc}", file=sys.stderr)
