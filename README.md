@@ -31,7 +31,7 @@ python -m dalos status
 python -m dalos prompt
 ```
 
-Copy the printed prompt to your tutor. After completing its checkpoint, confirm each score with the learner/instructor and record it:
+When redirected to a file or pipe, successful session-command output (including Arabic text and JSON) uses UTF-8, independent of Python’s configured stdout encoding. Non-Unicode bytes in a POSIX session path are escaped in the redirected creation message. Interactive terminals, embedded text streams, help and error messages retain their usual text output behavior. Copy the printed prompt to your tutor. After completing its checkpoint, confirm each score with the learner/instructor and record it:
 
 ```bash
 python -m dalos assess values --accuracy 2 --reasoning 2 --transfer 1 --evidence "Predicted evaluation and explained type mismatch in a new example"
